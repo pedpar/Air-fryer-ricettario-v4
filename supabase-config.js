@@ -4,3 +4,4 @@ window.AFG_SUPABASE_CONFIG = {
   url: 'https://jpkzoirxmovuloixdrsx.supabase.co',
   publishableKey: 'sb_publishable_-vW8-iP1G97IAUN7pEnS_A_Lv5bxMAT'
 };
+window.AFG_SUPABASE_DEBUG = window.AFG_SUPABASE_CONFIG;
