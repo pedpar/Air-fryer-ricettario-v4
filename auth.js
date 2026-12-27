@@ -29,8 +29,28 @@
   if (!ready || !window.supabase?.createClient) {
     setStatus('Modalità locale · collegamento Supabase da configurare');
     if (signInBtn) signInBtn.disabled = true;
+    if (!ready || !window.supabase?.createClient) {
+    const configMissing = !ready;
+    const libraryMissing = !window.supabase?.createClient;
+
+    setStatus(
+      configMissing
+        ? 'Modalità locale · configurazione Supabase mancante'
+        : 'Modalità locale · libreria Supabase non caricata'
+    );
+
+    if (signOutBtn) signOutBtn.hidden = true;
+    if (signInBtn) signInBtn.disabled = true;
     if (signUpBtn) signUpBtn.disabled = true;
-    say('Per attivare gli account, completa supabase-config.js con Project URL e Publishable key.');
+
+    showPanel(true);
+
+    say(
+      configMissing
+        ? 'Completa supabase-config.js con Project URL e Publishable key.'
+        : 'La libreria Supabase non è stata caricata. Controlla la connessione e il caricamento CDN.'
+    );
+
     return;
   }
 
