@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#183c2d"><title>Air Fry Gourmet</title><link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar"><a class="logo" href="#"><span class="logo-mark">✳</span><span>air fry <b>gourmet</b><small>CUCINA CON GUSTO</small></span></a><div class="top-note">Ricette illustrate, semplici e gustose</div><div class="appliance">MOULINEX <b>EZ8328F0</b><small>7 L · INFRARED</small></div></header>
+<section class="account-bar" aria-live="polite">
+  <span id="accountStatus">Modalità locale · collegamento da configurare</span>
+  <button class="secondary" id="signOutBtn" type="button">Esci</button>
+</section>
+<section id="accountPanel" class="account-panel" hidden>
+  <div class="account-panel-inner">
+    <span class="eyebrow">SPAZIO FAMILIARE</span>
+    <h2>Accedi ad Air Fry Gourmet</h2>
+    <p>Usa l’account personale creato su Supabase. Gli inviti familiari saranno gestiti nella fase successiva.</p>
+    <label>E-mail<input id="accountEmail" type="email" autocomplete="email" placeholder="nome@esempio.it"></label>
+    <label>Password<input id="accountPassword" type="password" autocomplete="current-password" placeholder="Almeno 8 caratteri"></label>
+    <div class="recipe-actions"><button class="primary" id="signInBtn" type="button">Accedi</button><button class="secondary" id="signUpBtn" type="button">Crea account</button></div>
+    <p id="accountMessage" class="muted" role="status">Configura prima supabase-config.js.</p>
+  </div>
+</section>
+<main>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">BENVENUTO NELLA TUA CUCINA</span><h1>Cosa cuciniamo<br><em>oggi?</em></h1><p>Idee gustose, ricette equilibrate e sapori colombiani per la tua friggitrice ad aria.</p><div class="hero-stats"><span>30 <small>ricette</small></span><span>10 <small>colombiane</small></span><span>3 <small>persone</small></span></div></div><div class="hero-photo" role="img" aria-label="Pollo arrosto con patate"></div></section>
+<div class="layout"><section class="content">
+<div class="section-head"><div><span class="eyebrow">ISPIRAZIONE QUOTIDIANA</span><h2>Scopri le ricette</h2></div><div class="result-count" id="count"></div></div>
+<div class="filters"><label class="search">⌕ <input id="search" placeholder="Cerca piatti o ingredienti…"></label><select id="origin"><option value="">Tutte le cucine</option><option>Italiana</option><option>Internazionale</option><option>Colombiana</option><option>Mediorientale</option></select><select id="category"><option value="">Tutte le categorie</option><option>Carne</option><option>Pesce</option><option>Verdure</option><option>Tradizionale</option><option>Vegetariano</option><option>Dolce</option><option>Snack</option><option>Contorno</option><option>Uova</option></select></div>
+<div class="chips"><button class="chip active" data-filter="">Tutte <b>30</b></button><button class="chip" data-filter="Colombiana">🇨🇴 Colombia <b>10</b></button><button class="chip" data-filter="Italiana">🇮🇹 Italiane</button><button class="chip" data-filter="quick">⚡ Sotto 15 min</button></div>
+<div id="cards" class="cards"></div>
+</section><aside class="sidebar">
+<section class="side-card"><div class="side-title"><span>▤</span><div><h3>La tua lista</h3><small>Spesa organizzata, zero stress</small></div></div><div id="shoppingSummary" class="shopping-summary">Nessun ingrediente aggiunto</div><button class="primary full" id="openShopping">Apri lista della spesa <span>→</span></button><button class="clear full" id="clearShopping">Svuota lista</button></section>
+<section class="side-card"><div class="side-title"><span>♡</span><div><h3>Le tue preferite</h3><small>Ricette da rifare</small></div></div><p id="favSummary" class="muted">Salva le ricette che ami con il cuore.</p></section>
+<section class="side-card green-card"><span class="eyebrow">IL TUO ALLEATO IN CUCINA</span><h3>Moulinex Easy Fry<br>Infrared EZ8328F0</h3><p>Capacità 7 litri · Ricette adattabili al tuo modello.</p><button class="light-btn" id="tips">Consigli di cottura</button></section>
+<section class="side-card"><div class="side-title"><span>◎</span><div><h3>Da un Reel a una ricetta</h3><small>Porta qui le tue ispirazioni</small></div></div><input id="reel" placeholder="Incolla il link del Reel (facoltativo)"><textarea id="reelText" rows="3" placeholder="Incolla ingredienti, dosi o trascrizione del Reel…"></textarea><button class="primary full" id="prepare">Prepara ricetta</button><div id="reelResult" class="muted"></div></section>
+</aside></div>
+</main><footer>Air Fry Gourmet · Ricette per Moulinex EZ8328F0 · Valori nutrizionali indicativi, non sostituiscono una valutazione nutrizionale professionale.</footer>
+<dialog id="detail"><button class="close" aria-label="Chiudi">×</button><div id="detailBody"></div></dialog>
+<dialog id="shoppingDialog"><button class="close" aria-label="Chiudi">×</button><span class="eyebrow">PRONTI, SPESA, VIA</span><h2>La lista della spesa</h2><p class="muted">Spunta ciò che hai già acquistato. La lista resta salvata su questo dispositivo.</p><div id="shoppingList"></div><div class="dialog-actions"><button class="clear" id="clearShopping2">Cancella tutta la lista</button><button class="primary" id="copyList">Copia lista</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="auth.js"></script><script src="app.js"></script></body></html>
