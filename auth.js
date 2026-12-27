@@ -41,9 +41,11 @@
     const { data: { session }, error } = await client.auth.getSession();
     if (error) { setStatus('Errore di sessione'); say(error.message, true); return; }
     if (!session) {
-      setStatus('Non hai effettuato l’accesso');
-      showPanel(true);
-      return;
+  setStatus('Non hai effettuato l’accesso');
+  say('Inserisci la tua e-mail e la password per accedere.');
+  showPanel(true);
+  return;
+}
     }
     const { data: memberships, error: memberError } = await client
       .from('family_members').select('family_id, role').eq('user_id', session.user.id);
